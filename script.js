@@ -577,53 +577,51 @@ function previewHouseImages() {
         preview.appendChild(image);
     }
 }
-function displayHouseImages() {
+async function displayHouseImages() {
     const categories = [
         "bedsitter",
         "one-bedroom",
         "two-bedroom"
     ];
 
+    // Clear the existing galleries
     categories.forEach(category => {
         const gallery = document.getElementById(
             "gallery-" + category
         );
 
-        if (!gallery) return;
+        if (gallery) {
+            gallery.innerHTML = "";
+        }
+    });
 
-        const images = JSON.parse(
-            localStorage.getItem("mashakaGallery_" + category) || "[]"
+    // Fetch images from Supabase
+    const { data: images, error } = await supabaseClient
+        .from("apartment_images")
+        .select("id, category, image_url, created_at")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Gallery loading failed:", error.message);
+        return;
+    }
+
+    // Display the images
+    images.forEach(item => {
+        const gallery = document.getElementById(
+            "gallery-" + item.category
         );
 
-        gallery.innerHTML = "";
+        if (!gallery) return;
 
-        images.forEach((url, index) => {
-            const container = document.createElement("div");
+        const image = document.createElement("img");
 
-            const image = document.createElement("img");
-            image.src = url;
-            image.alt = "Apartment photo";
+        image.src = item.image_url;
+        image.alt = "Apartment photo";
 
-            container.appendChild(image);
-
-            // Only Owner 1 (Admin) can see Delete buttons
-            if (window.currentOwnerRole === "admin") {
-                const deleteButton = document.createElement("button");
-
-                deleteButton.textContent = "Delete";
-
-                deleteButton.onclick = function () {
-                    deleteHouseImage(category, index);
-                };
-
-                container.appendChild(deleteButton);
-            }
-
-            gallery.appendChild(container);
-        });
+        gallery.appendChild(image);
     });
 }
-
 function deleteHouseImage(category, index) {
     const confirmDelete = confirm(
         "Are you sure you want to delete this image?"
