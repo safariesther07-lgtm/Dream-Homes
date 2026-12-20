@@ -198,6 +198,11 @@
         >
 
         <button onclick="ownerLogin()">Login</button>
+        <p>
+    <a href="#" onclick="forgotOwnerPassword(); return false;">
+        Forgot Password?
+    </a>
+</p>
 
         <p id="loginMessage"></p>
     </div>
@@ -229,7 +234,32 @@
 
         
 
-    </div>
+    
+    <div class="dashboard-card">
+    <h3>Account Security</h3>
+
+    <h4>Change Password</h4>
+
+    <label for="newPassword">New Password:</label>
+    <input
+        type="password"
+        id="newPassword"
+        placeholder="Enter new password"
+    >
+
+    <label for="confirmPassword">Confirm New Password:</label>
+    <input
+        type="password"
+        id="confirmPassword"
+        placeholder="Confirm new password"
+    >
+
+    <button onclick="changeOwnerPassword()">
+        Update Password
+    </button>
+
+    <p id="passwordMessage"></p>
+</div>
 
  
 

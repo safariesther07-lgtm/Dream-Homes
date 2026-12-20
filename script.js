@@ -661,3 +661,74 @@ async function testSupabaseConnection() {
         alert("Supabase connected successfully!");
     }
 }
+
+async function changeOwnerPassword() {
+    const newPassword = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("passwordMessage");
+
+    if (!newPassword || !confirmPassword) {
+        message.textContent = "Please fill in both password fields.";
+        message.style.color = "red";
+        return;
+    }
+
+    if (newPassword.length < 8) {
+        message.textContent = "Password must be at least 8 characters.";
+        message.style.color = "red";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        message.textContent = "Passwords do not match.";
+        message.style.color = "red";
+        return;
+    }
+
+    const { error } = await supabaseClient.auth.updateUser({
+        password: newPassword
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        message.style.color = "red";
+        return;
+    }
+
+    message.textContent = "Password updated successfully!";
+    message.style.color = "green";
+
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+}
+
+async function forgotOwnerPassword() {
+    const email = document.getElementById("ownerUsername").value.trim();
+    const message = document.getElementById("loginMessage");
+
+    if (!email) {
+        message.textContent = "Please enter your account email first.";
+        message.style.color = "red";
+        return;
+    }
+
+    message.textContent = "Sending password reset email...";
+    message.style.color = "blue";
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(
+        email,
+        {
+            redirectTo: window.location.origin
+        }
+    );
+
+    if (error) {
+        message.textContent = error.message;
+        message.style.color = "red";
+        return;
+    }
+
+    message.textContent =
+        "Password reset instructions have been sent. Check your email.";
+    message.style.color = "green";
+}
