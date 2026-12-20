@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mashaka's Rentals</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Mashaka's Rentals</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#apartments">Apartments</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+            <a href="#owner-login">Owner Login</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h2>Find Your Perfect Home</h2>
+
+        <p>
+            Welcome to Mashaka's Rentals.
+            Discover comfortable living spaces
+            in Zimmerman, Roysambu.
+        </p>
+
+        <button onclick="exploreApartments()">Explore Apartments</button>
+    </section>
+
+    <section id="apartments">
+
+        <h2>Our Apartments</h2>
+        <div class="search-container">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search apartments..."
+        onkeyup="filterApartments()">
+
+    <select id="apartmentFilter" onchange="filterApartments()">
+        <option value="all">All Apartments</option>
+        <option value="bedsitter">Bedsitters</option>
+        <option value="one-bedroom">1 Bedroom</option>
+        <option value="two-bedroom">2 Bedrooms</option>
+    </select>
+
+</div>
+
+        <p>Find a comfortable home that suits your needs.</p>
+
+        <div class="apartment-container">
+
+            <div class="apartment-container">
+
+    <div class="apartment-container">
+
+    <div class="apartment-card" data category="bedsitter">
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600"
+        alt="Bedsitter apartment">
+
+        <h3>Bedsitter Apartments</h3>
+        <p>Comfortable and affordable living spaces.</p>
+
+        <p class="rent">Rent: Not set</p>
+
+<p class="availability">Availability: Not confirmed</p>
+<div class="house-gallery" id="gallery-bedsitter"></div>
+
+        <button onclick="inquire('Bedsitter Apartments')">Inquire Now</button>
+    </div>
+
+    <div class="apartment-card" data category="one-bedroom">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600"
+        alt="One bedroom apartment">
+
+        <h3>One Bedroom Apartments</h3>
+        <p>Enjoy extra space and comfortable living.</p>
+
+        <p class="rent">Rent: Not set</p>
+
+<p class="availability">Availability: Not confirmed</p>
+<div class="house-gallery" id="gallery-one-bedroom"></div>
+
+        <button onclick="inquire('One Bedroom Apartments')">Inquire Now</button>
+    </div>
+
+    <div class="apartment-card" data category="two-bedroom">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600"
+        alt="Two bedroom apartment">
+
+        <h3>Two Bedroom Apartments</h3>
+        <p>Spacious homes for comfortable living.</p>
+
+        <p class="rent">Rent: Not set</p>
+
+<p class="availability">Availability: Not confirmed</p>
+<div class="house-gallery" id="gallery-two-bedroom"></div>
+
+
+
+        <button onclick="inquire('Two Bedroom Apartments')">Inquire Now</button>
+    </div>
+
+</div>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>We provide comfortable rental homes
+        in Zimmerman, Roysambu.</p>
+    </section>
+
+    <section id="contact">
+
+    <h2>Contact Mashaka's Rentals</h2>
+
+    <p>Looking for a comfortable home?
+    Get in touch with us today!</p>
+
+    <div class="contact-container">
+
+        <div class="contact-card">
+            <h3>Our Location</h3>
+            <p>Zimmerman, Roysambu, Nairobi, Kenya</p>
+        </div>
+        <div class="map-container">
+
+    <h3>Find Us Here</h3>
+
+    <iframe
+        src="https://maps.google.com/maps?q=Zimmerman%2C%20Roysambu%2C%20Nairobi&z=14&output=embed"
+        width="100%"
+        height="350"
+        style="border:0;"
+        allowfullscreen
+        loading="lazy">
+    </iframe>
+
+    <p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Zimmerman+Roysambu+Nairobi"
+        target="_blank">
+            Open Location in Google Maps
+        </a>
+    </p>
+
+</div>
+
+        <div class="contact-card">
+            <h3>Call Us</h3>
+            <p>+254 745 978 415</p>
+
+            <a href="tel:+254745978415">
+                <button>Call Now</button>
+            </a>
+        </div>
+
+        <div class="contact-card">
+            <h3>WhatsApp</h3>
+            <p>Chat with us about available apartments.</p>
+
+            <a href="https://wa.me/254745978415"
+            target="_blank">
+                <button>Chat on WhatsApp</button>
+            </a>
+        </div>
+
+    </div>
+
+</section>
+<section id="owner-login">
+    <div class="login-card">
+        <h2>Owner Login</h2>
+        <p>Welcome back to Mashaka's Rentals.</p>
+
+        <label for="ownerUsername">Username</label>
+        <input
+            type="text"
+            id="ownerUsername"
+            placeholder="Enter username"
+        >
+
+        <label for="ownerPassword">Password</label>
+        <input
+            type="password"
+            id="ownerPassword"
+            placeholder="Enter password"
+        >
+
+        <button onclick="ownerLogin()">Login</button>
+
+        <p id="loginMessage"></p>
+    </div>
+</section>
+<section id="owner-dashboard" style="display: none;">
+
+    <h2>Owner Dashboard</h2>
+
+    <div class="dashboard-overview">
+
+    <h3>Dashboard Overview</h3>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h4>Total Apartments</h4>
+            <p id="totalApartments">3</p>
+        </div>
+
+        <div class="stat-card">
+            <h4>Available</h4>
+            <p id="availableApartments">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h4>Occupied</h4>
+            <p id="occupiedApartments">0</p>
+        </div>
+
+        
+
+    </div>
+
+ 
+
+
+</div>
+</div>
+    <button onclick="ownerLogout()">Logout</button>
+
+    <p>Manage your apartment listings here.</p>
+    <!-- Keep your existing dashboard content below-->
+<div class="dashboard-card">
+    <h3>Upload House Images</h3>
+    <label for="apartmentCategory">Select Apartment Category:</label>
+
+<select id="apartmentCategory">
+    <option value="">Choose Category</option>
+    <option value="bedsitter">Bedsitters</option>
+    <option value="one-bedroom">One Bedroom</option>
+    <option value="two-bedroom">Two Bedrooms</option>
+</select>
+
+    <label for="houseImages">Choose House Images:</label>
+
+    <input
+        type="file"
+        id="houseImages"
+        onchange="previewHouseImages()"
+        accept="image/*"
+        multiple
+    >
+
+    <button onclick="uploadHouseImages()">
+        Upload Images
+    </button>
+
+    <div id="imagePreview"></div>
+</div>
+<div class="inventory-layout">
+   <div class="dashboard-card">
+
+    <h3>Property Inventory Management</h3>
+
+    <div class="property-input-group">
+        <h4>Bedsitters</h4>
+
+        <label>Total Bedsitters:</label>
+        <input type="number" id="bedsitterTotal"
+        min="0" placeholder="Enter total bedsitters">
+
+        <label>Occupied Bedsitters:</label>
+        <input type="number" id="bedsitterOccupied"
+        min="0" placeholder="Enter occupied bedsitters">
+
+        <label>Monthly Rent per Bedsitter (KSh):</label>
+        <input type="number" id="bedsitterRent"
+        min="0" placeholder="Enter monthly rent">
+    </div>
+
+    <hr>
+
+    <div class="property-input-group">
+        <h4>One Bedroom</h4>
+
+        <label>Total One Bedrooms:</label>
+        <input type="number" id="oneBedroomTotal"
+        min="0" placeholder="Enter total units">
+
+        <label>Occupied One Bedrooms:</label>
+        <input type="number" id="oneBedroomOccupied"
+        min="0" placeholder="Enter occupied units">
+
+        <label>Monthly Rent per One Bedroom (KSh):</label>
+        <input type="number" id="oneBedroomRent"
+        min="0" placeholder="Enter monthly rent">
+    </div>
+
+    <hr>
+
+    <div class="property-input-group">
+        <h4>Two Bedrooms</h4>
+
+        <label>Total Two Bedrooms:</label>
+        <input type="number" id="twoBedroomTotal"
+        min="0" placeholder="Enter total units">
+
+        <label>Occupied Two Bedrooms:</label>
+        <input type="number" id="twoBedroomOccupied"
+        min="0" placeholder="Enter occupied units">
+
+        <label>Monthly Rent per Two Bedroom (KSh):</label>
+        <input type="number" id="twoBedroomRent"
+        min="0" placeholder="Enter monthly rent">
+    </div>
+
+    <button onclick="savePropertyInventory()">
+        Save Property Information
+    </button>
+
+   </div>
+
+   <div class="dashboard-card">
+
+    <h3>Property Occupancy Summary</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Total Units</th>
+                <th>Occupied</th>
+                <th>Vacant</th>
+                <th>Monthly Rent</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Bedsitters</td>
+                <td id="bedsitterTotalDisplay">0</td>
+                <td id="bedsitterOccupiedDisplay">0</td>
+                <td id="bedsitterVacantDisplay">0</td>
+                <td id="bedsitterIncomeDisplay">KSh 0</td>
+            </tr>
+
+            <tr>
+                <td>One Bedroom</td>
+                <td id="oneBedroomTotalDisplay">0</td>
+                <td id="oneBedroomOccupiedDisplay">0</td>
+                <td id="oneBedroomVacantDisplay">0</td>
+                <td id="oneBedroomIncomeDisplay">KSh 0</td>
+            </tr>
+
+            <tr>
+                <td>Two Bedrooms</td>
+                <td id="twoBedroomTotalDisplay">0</td>
+                <td id="twoBedroomOccupiedDisplay">0</td>
+                <td id="twoBedroomVacantDisplay">0</td>
+                <td id="twoBedroomIncomeDisplay">KSh 0</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Total Monthly Rental Income</h3>
+
+    <h2 id="combinedMonthlyIncome">KSh 0</h2>
+    <p id="lastUpdated">
+        Last updated: Not yet updated
+    </p>
+
+   </div>
+</div>
+
+</section>
+    <script src="script.js"></script>
+<footer>
+
+    <h2>Mashaka's Rentals</h2>
+
+    <p>Your next home starts here.</p>
+
+    <p>Zimmerman, Roysambu, Nairobi</p>
+
+    <p>
+        &copy; 2026 Mashaka's Rentals.
+        All Rights Reserved.
+    </p>
+
+</footer>
+<button id="topButton" onclick="goToTop()">
+    ↑ Back to Top
+</button>
+</body>
+</html>
