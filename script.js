@@ -584,7 +584,6 @@ async function displayHouseImages() {
         "two-bedroom"
     ];
 
-    // Clear the existing galleries
     categories.forEach(category => {
         const gallery = document.getElementById(
             "gallery-" + category
@@ -595,7 +594,6 @@ async function displayHouseImages() {
         }
     });
 
-    // Fetch images from Supabase
     const { data: images, error } = await supabaseClient
         .from("apartment_images")
         .select("id, category, image_url, created_at")
@@ -606,7 +604,6 @@ async function displayHouseImages() {
         return;
     }
 
-    // Display the images
     images.forEach(item => {
         const gallery = document.getElementById(
             "gallery-" + item.category
@@ -614,121 +611,56 @@ async function displayHouseImages() {
 
         if (!gallery) return;
 
-        const image = document.createElement("img");
+        const imageContainer = document.createElement("div");
+        imageContainer.className = "gallery-image-container";
 
+        const image = document.createElement("img");
         image.src = item.image_url;
         image.alt = "Apartment photo";
 
-        gallery.appendChild(image);
+        imageContainer.appendChild(image);
+
+        // Show delete button to Admin only
+        if (window.currentOwnerRole === "admin") {
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-image-btn";
+
+            deleteButton.onclick = function () {
+                deleteHouseImage(item.id);
+            };
+
+            imageContainer.appendChild(deleteButton);
+        }
+
+        gallery.appendChild(imageContainer);
     });
 }
-function deleteHouseImage(category, index) {
+async function deleteHouseImage(imageId) {
+    if (window.currentOwnerRole !== "admin") {
+        alert("Only the Admin can delete images.");
+        return;
+    }
+
     const confirmDelete = confirm(
         "Are you sure you want to delete this image?"
     );
 
     if (!confirmDelete) return;
 
-    const storageKey = "mashakaGallery_" + category;
-
-    const images = JSON.parse(
-        localStorage.getItem(storageKey) || "[]"
-    );
-
-    images.splice(index, 1);
-
-    localStorage.setItem(
-        storageKey,
-        JSON.stringify(images)
-    );
-
-    displayHouseImages();
-
-    alert("Image removed from the gallery.");
-}
-
-async function testSupabaseConnection() {
-    const { data, error } = await supabaseClient
+    const { error } = await supabaseClient
         .from("apartment_images")
-        .select("id")
-        .limit(1);
+        .delete()
+        .eq("id", imageId);
 
     if (error) {
-        console.error("Supabase connection failed:", error.message);
-        alert("Connection failed. Check the browser console.");
-    } else {
-        console.log("Supabase connection successful!", data);
-        alert("Supabase connected successfully!");
-    }
-}
-
-async function changeOwnerPassword() {
-    const newPassword = document.getElementById("newPassword").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-    const message = document.getElementById("passwordMessage");
-
-    if (!newPassword || !confirmPassword) {
-        message.textContent = "Please fill in both password fields.";
-        message.style.color = "red";
+        console.error("Image deletion failed:", error.message);
+        alert("Unable to delete image: " + error.message);
         return;
     }
 
-    if (newPassword.length < 8) {
-        message.textContent = "Password must be at least 8 characters.";
-        message.style.color = "red";
-        return;
-    }
+    await displayHouseImages();
 
-    if (newPassword !== confirmPassword) {
-        message.textContent = "Passwords do not match.";
-        message.style.color = "red";
-        return;
-    }
-
-    const { error } = await supabaseClient.auth.updateUser({
-        password: newPassword
-    });
-
-    if (error) {
-        message.textContent = error.message;
-        message.style.color = "red";
-        return;
-    }
-
-    message.textContent = "Password updated successfully!";
-    message.style.color = "green";
-
-    document.getElementById("newPassword").value = "";
-    document.getElementById("confirmPassword").value = "";
-}
-
-async function forgotOwnerPassword() {
-    const email = document.getElementById("ownerUsername").value.trim();
-    const message = document.getElementById("loginMessage");
-
-    if (!email) {
-        message.textContent = "Please enter your account email first.";
-        message.style.color = "red";
-        return;
-    }
-
-    message.textContent = "Sending password reset email...";
-    message.style.color = "blue";
-
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(
-        email,
-        {
-            redirectTo: window.location.origin
-        }
-    );
-
-    if (error) {
-        message.textContent = error.message;
-        message.style.color = "red";
-        return;
-    }
-
-    message.textContent =
-        "Password reset instructions have been sent. Check your email.";
-    message.style.color = "green";
+    alert("Image deleted successfully!");
 }
