@@ -664,3 +664,7 @@ async function deleteHouseImage(imageId) {
 
     alert("Image deleted successfully!");
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+    displayHouseImages();
+});
